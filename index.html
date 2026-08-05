@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chess Master – Play Online Chess</title>
+  <meta name="description" content="Play a beautiful, interactive chess game online. Features full piece movement, check detection, and premium design."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">&#9812;</span>
+      <span class="logo-text">Chess Master</span>
+    </div>
+    <nav class="nav-actions">
+      <button class="btn btn-ghost" id="btn-undo">&#8617; Undo</button>
+      <button class="btn btn-ghost" id="btn-flip">&#8645; Flip</button>
+      <button class="btn btn-primary" id="btn-new">New Game</button>
+    </nav>
+  </header>
+
+  <main class="main-layout">
+    <!-- Left Panel -->
+    <aside class="side-panel left-panel">
+      <div class="player-card" id="player-black">
+        <div class="player-avatar black-avatar">&#9818;</div>
+        <div class="player-info">
+          <div class="player-name">Black</div>
+          <div class="player-rating">Rating: 1500</div>
+        </div>
+        <div class="player-timer" id="timer-black">10:00</div>
+        <div class="turn-indicator" id="turn-black"></div>
+      </div>
+
+      <div class="captured-pieces-box">
+        <div class="cap-label">Captured by Black</div>
+        <div class="captured-pieces" id="captured-by-black"></div>
+      </div>
+
+      <div class="move-history-box">
+        <div class="box-title">Move History</div>
+        <div class="move-history" id="move-history"></div>
+      </div>
+
+      <div class="captured-pieces-box">
+        <div class="cap-label">Captured by White</div>
+        <div class="captured-pieces" id="captured-by-white"></div>
+      </div>
+
+      <div class="player-card" id="player-white">
+        <div class="player-avatar white-avatar">&#9812;</div>
+        <div class="player-info">
+          <div class="player-name">White</div>
+          <div class="player-rating">Rating: 1500</div>
+        </div>
+        <div class="player-timer" id="timer-white">10:00</div>
+        <div class="turn-indicator" id="turn-white"></div>
+      </div>
+    </aside>
+
+    <!-- Chess Board -->
+    <div class="board-wrapper">
+      <div class="board-container">
+        <div class="coords coords-files" id="files-top"></div>
+        <div class="board-row-wrapper">
+          <div class="coords coords-ranks" id="ranks-left"></div>
+          <div class="chess-board" id="chess-board"></div>
+          <div class="coords coords-ranks" id="ranks-right"></div>
+        </div>
+        <div class="coords coords-files" id="files-bottom"></div>
+      </div>
+
+      <div class="status-bar" id="status-bar">
+        <span class="status-icon">&#9823;</span>
+        <span id="status-text">White's turn to move</span>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <aside class="side-panel right-panel">
+      <div class="info-card">
+        <div class="box-title">Game Controls</div>
+        <button class="btn btn-block" id="btn-new2">&#127918; New Game</button>
+        <button class="btn btn-block btn-secondary" id="btn-undo2">&#8617; Undo Move</button>
+        <button class="btn btn-block btn-secondary" id="btn-flip2">&#8645; Flip Board</button>
+      </div>
+
+      <div class="info-card">
+        <div class="box-title">Piece Legend</div>
+        <div class="legend-grid">
+          <div class="legend-item"><span class="legend-piece wp">&#9812;</span><span>King</span></div>
+          <div class="legend-item"><span class="legend-piece wp">&#9813;</span><span>Queen</span></div>
+          <div class="legend-item"><span class="legend-piece wp">&#9814;</span><span>Rook</span></div>
+          <div class="legend-item"><span class="legend-piece wp">&#9815;</span><span>Bishop</span></div>
+          <div class="legend-item"><span class="legend-piece wp">&#9816;</span><span>Knight</span></div>
+          <div class="legend-item"><span class="legend-piece wp">&#9817;</span><span>Pawn</span></div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="box-title">How to Play</div>
+        <ul class="how-to-list">
+          <li>&#128432; Click a piece to select it</li>
+          <li>&#10024; Valid moves highlight</li>
+          <li>&#127919; Click a square to move</li>
+          <li>&#128081; Checkmate to win!</li>
+        </ul>
+      </div>
+
+      <div class="info-card score-card">
+        <div class="box-title">Score</div>
+        <div class="score-display">
+          <div class="score-item">
+            <div class="score-dot white-dot"></div>
+            <div class="score-label">White</div>
+            <div class="score-val" id="score-white">0</div>
+          </div>
+          <div class="score-divider">&#8211;</div>
+          <div class="score-item">
+            <div class="score-dot black-dot"></div>
+            <div class="score-label">Black</div>
+            <div class="score-val" id="score-black">0</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Game Over Modal -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-icon" id="modal-icon">&#9812;</div>
+      <h2 class="modal-title" id="modal-title">Checkmate!</h2>
+      <p class="modal-msg" id="modal-message">White wins the game!</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary btn-large" id="modal-new-game">Play Again</button>
+        <button class="btn btn-ghost btn-large" id="modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Promotion Modal -->
+  <div class="modal-overlay hidden" id="promo-overlay">
+    <div class="modal promo-modal">
+      <h2 class="modal-title">Pawn Promotion!</h2>
+      <p class="modal-msg">Choose your piece:</p>
+      <div class="promo-choices" id="promo-choices"></div>
+    </div>
+  </div>
+
+  <script src="chess.js"></script>
+</body>
+</html>
